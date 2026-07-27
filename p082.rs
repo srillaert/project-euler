@@ -1,9 +1,8 @@
 mod minimal_path_sum;
 use minimal_path_sum::read_file;
-use integer_sqrt::IntegerSquareRoot;
 
 fn get_minimal_path_sum(matrix: &[usize]) -> usize {
-	let n = matrix.len().integer_sqrt();
+	let n = matrix.len().isqrt();
 	let mut minimal: Vec<_> = (0..n)
 		.map(|i| matrix[i * n])
 		.collect();

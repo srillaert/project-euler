@@ -1,12 +1,11 @@
 mod prime_sieve;
-use integer_sqrt::IntegerSquareRoot;
 use itertools::Itertools;
 
 fn get_factors_doubling_divisors(sieve_till: usize, number_factors: usize) -> impl Iterator<Item = usize> {
 	let sieve = prime_sieve::PrimeSieve::new(sieve_till);
 	let primes= sieve.get_primes().take(number_factors).collect::<Vec<_>>();
 	let largest_prime = primes[primes.len() - 1];
-	let sqrt_largest_prime = largest_prime.integer_sqrt();
+	let sqrt_largest_prime = largest_prime.isqrt();
 	let primes_power_2n = primes
 		.iter()
 		.take_while(|&p| *p <= sqrt_largest_prime)

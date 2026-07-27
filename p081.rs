@@ -1,10 +1,9 @@
 mod minimal_path_sum;
 use minimal_path_sum::read_file;
-use integer_sqrt::IntegerSquareRoot;
 
 fn get_minimal_path_sum(file_name: &str) -> usize {
 	let mut matrix = read_file(file_name);
-	let n = matrix.len().integer_sqrt();
+	let n = matrix.len().isqrt();
 
 	for i in 1..n {
 		matrix[i] += matrix[i-1];

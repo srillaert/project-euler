@@ -1,11 +1,10 @@
 mod minimal_path_sum;
-use integer_sqrt::IntegerSquareRoot;
 use minimal_path_sum::read_file;
 use std::cmp::Reverse;
 use std::collections::BinaryHeap;
 
 fn get_minimal_path_sum(matrix: &[usize]) -> usize {
-	let n = matrix.len().integer_sqrt();
+	let n = matrix.len().isqrt();
 	let mut dist = vec![usize::MAX; matrix.len()];
 	let mut heap: BinaryHeap<(Reverse<usize>, usize, usize)> = BinaryHeap::new();
 	heap.push((Reverse(matrix[0]), 0, 0));
