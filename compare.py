@@ -12,7 +12,7 @@ def run_solver(run_args):
     return (result.stdout.strip(), elapsed_time)
 
 def run_cargo_and_solver(executable):
-    result = subprocess.run(["/usr/bin/cargo", "build", "-r", "--bin", executable], capture_output=True, text=True)
+    result = subprocess.run(["cargo", "build", "-r", "--bin", executable], capture_output=True, text=True)
     if result.returncode == 0:
         return run_solver(["./target/release/" + executable])
     else:
