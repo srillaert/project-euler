@@ -1,4 +1,4 @@
-# Uses the more efficient method of only generating the even fibanacci numbers with the formula E(n) = 4 * E(n-1) + E(n-2)
+# Uses the more efficient method of only generating the even-valued fibonacci numbers with the formula E(i+1) = 4*E(i) + E(i-1)
 def even_fibonacci_numbers(till):
     former_term, latter_term = 0, 2
     yield former_term
